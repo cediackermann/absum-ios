@@ -64,6 +64,17 @@ final class EventResponsesService {
         responses = [:]
     }
     
+    func setResponse(_ status: ResponseStatus, for event: Event, uid: String) async throws {
+        guard let eventId = event.id else { return }
+
+        let response = EventResponse.make(for: event, uid: uid, status: status, writtenBy: uid)
+
+        try await Firestore.firestore()
+            .collection("events").document(eventId)
+            .collection("responses").document(uid)
+            .setData(Firestore.Encoder().encode(response))
+    }
+    
     //MARK: - Private
     private func report(_ error: Error) {
 #if DEBUG

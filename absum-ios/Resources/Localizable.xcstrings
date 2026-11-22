@@ -84,6 +84,9 @@
     "Antworten bis" : {
 
     },
+    "Antworten konnten nicht geladen werden." : {
+
+    },
     "Anwesend" : {
 
     },
@@ -618,6 +621,9 @@
 
     },
     "Zusage" : {
+
+    },
+    "Zusagen (Test)" : {
 
     }
   },

@@ -24,7 +24,7 @@ struct EventDetailView: View {
 }
 
 private struct EventDetailContent: View {
-    @State private var responses = EventResponsesService()
+    @State private var responseService = EventResponsesService()
     
     let event: Event
     
@@ -82,10 +82,10 @@ private struct EventDetailContent: View {
         }
         .task {
             guard let eventId = event.id else { return }
-            responses.start(eventId: eventId)
+            responseService.start(eventId: eventId)
         }
         .onDisappear {
-            responses.stop()
+            responseService.stop()
         }
         .navigationBarTitleDisplayMode(.inline)
     }
