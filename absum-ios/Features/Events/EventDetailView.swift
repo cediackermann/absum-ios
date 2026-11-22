@@ -24,6 +24,8 @@ struct EventDetailView: View {
 }
 
 private struct EventDetailContent: View {
+    @State private var responses = EventResponsesService()
+    
     let event: Event
     
     var body: some View {
@@ -77,6 +79,13 @@ private struct EventDetailContent: View {
                     Text(notes)
                 }
             }
+        }
+        .task {
+            guard let eventId = event.id else { return }
+            responses.start(eventId: eventId)
+        }
+        .onDisappear {
+            responses.stop()
         }
         .navigationBarTitleDisplayMode(.inline)
     }
