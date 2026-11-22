@@ -18,8 +18,12 @@ struct EventsView: View {
             ForEach(days) { day in
                 Section(header(for: day.date)) {
                     ForEach(day.events) { event in
-                        EventRow(event: event,                             teamName: selectedTeamId == nil ? clubService.teams[event.teamId]?.name : nil
-)
+                        if let id = event.id {
+                            NavigationLink(value: EventRoute(eventId: id)){
+                                EventRow(event: event,                             teamName: selectedTeamId == nil ? clubService.teams[event.teamId]?.name : nil
+                                )
+                            }
+                        }
                     }
                 }
             }
@@ -27,6 +31,9 @@ struct EventsView: View {
         .animation(.default, value: selectedTeamId)
         .navigationBarTitleDisplayMode(.inline)
         .navigationTitle(title)
+        .navigationDestination(for: EventRoute.self) {
+            EventDetailView(eventId: $0.eventId)
+        }
         .toolbarTitleMenu {
             if sortedTeams.count > 1 {
                 Picker("Team", selection: $selectedTeamId) {

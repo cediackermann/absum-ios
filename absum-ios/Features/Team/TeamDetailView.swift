@@ -117,7 +117,11 @@ private struct TeamDetailContent: View {
                 if !upcoming.isEmpty {
                     Section("Nächste Termine") {
                         ForEach(upcoming) { event in
-                            EventRow(event: event)
+                            if let id = event.id {
+                                NavigationLink(value: EventRoute(eventId: id)){
+                                    EventRow(event: event)
+                                }
+                            }
                         }
                     }
                 }

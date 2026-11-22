@@ -47,6 +47,9 @@ struct ProfileView: View {
         .navigationDestination(for: TeamRoute.self) {
             TeamDetailView(teamId: $0.teamId)
         }
+        .navigationDestination(for: EventRoute.self) {
+            EventDetailView(eventId: $0.eventId)
+        }
         .confirmationDialog("Konto endgültig löschen?",
                             isPresented: $showDeleteConfirmation,
                             titleVisibility: .visible) {

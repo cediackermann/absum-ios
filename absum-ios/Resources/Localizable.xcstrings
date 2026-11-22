@@ -30,6 +30,9 @@
         }
       }
     },
+    "Absage" : {
+
+    },
     "Absum" : {
       "localizations" : {
         "en" : {
@@ -79,6 +82,9 @@
 
     },
     "Antworten bis" : {
+
+    },
+    "Anwesend" : {
 
     },
     "Beginn" : {
@@ -238,6 +244,9 @@
       }
     },
     "Ende" : {
+
+    },
+    "Entschuldigt" : {
 
     },
     "Erstelle ein Konto, um deinem Team beizutreten." : {
@@ -564,6 +573,12 @@
     "Turnier" : {
 
     },
+    "Unentschuldigt" : {
+
+    },
+    "Unsicher" : {
+
+    },
     "Vorname" : {
       "localizations" : {
         "en" : {
@@ -591,6 +606,9 @@
       }
     },
     "Zeit" : {
+
+    },
+    "Zusage" : {
 
     }
   },

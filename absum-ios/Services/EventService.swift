@@ -63,6 +63,10 @@ final class EventService {
             listenToEvents(of: id)
         }
     }
+    
+    func event(id: String) -> Event? {
+        return events.first(where: {$0.id == id })
+    }
 
     // MARK: - Creating
 
