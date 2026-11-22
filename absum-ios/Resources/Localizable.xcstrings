@@ -211,6 +211,9 @@
     "Diesen Code gibt es nicht. Prüfe die Eingabe." : {
 
     },
+    "Dieser Termin wurde abgesagt." : {
+
+    },
     "Du bist bereits Mitglied dieses Teams." : {
 
     },
@@ -535,6 +538,9 @@
         }
       }
     },
+    "Termin nicht gefunden" : {
+
+    },
     "Termine" : {
 
     },
@@ -568,6 +574,9 @@
 
     },
     "Treffpunkt" : {
+
+    },
+    "Treffpunkt %@" : {
 
     },
     "Turnier" : {
