@@ -24,7 +24,10 @@ struct EventDetailView: View {
 }
 
 private struct EventDetailContent: View {
+    @Environment(AuthService.self) private var auth
+    
     @State private var responseService = EventResponsesService()
+    @State private var roster = RosterService()
     
     let event: Event
     
@@ -72,6 +75,33 @@ private struct EventDetailContent: View {
                         Image(systemName: "mappin.and.ellipse")
                     }
                 }
+                
+                let attending = members(answered: .yes)
+                if !attending.isEmpty {
+                    Section("Zugesagt") {
+                        ForEach(attending) { member in
+                            Text(member.displayName)
+                        }
+                    }
+                }
+                
+                let maybeAttending = members(answered: .unsure)
+                if !maybeAttending.isEmpty {
+                    Section("Unsicher") {
+                        ForEach(maybeAttending) { member in
+                            Text(member.displayName)
+                        }
+                    }
+                }
+                
+                let notAttending = members(answered: .no)
+                if !notAttending.isEmpty {
+                    Section("Abgemeldet") {
+                        ForEach(notAttending) { member in
+                            Text(member.displayName)
+                        }
+                    }
+                }
             }
 
             if let notes = event.notes {
@@ -83,11 +113,32 @@ private struct EventDetailContent: View {
         .task {
             guard let eventId = event.id else { return }
             responseService.start(eventId: eventId)
+            roster.start(teamId: event.teamId, clubId: event.clubId)
         }
         .onDisappear {
             responseService.stop()
+            roster.stop()
         }
         .navigationBarTitleDisplayMode(.inline)
+    }
+    
+    //MARK: - Lists
+    
+    private var activeMembers: [Membership] {
+        roster.memberships
+            .filter { $0.status == .active}
+    }
+    
+    private func members(answered status: ResponseStatus) -> [Membership] {
+        activeMembers
+            .filter { responseService.responses[$0.uid]?.status == status }
+            .sorted { $0.displayName < $1.displayName }
+    }
+
+    private var noAnswer: [Membership] {
+        activeMembers
+            .filter { responseService.responses[$0.uid] == nil }
+            .sorted { $0.displayName < $1.displayName }
     }
 }
 

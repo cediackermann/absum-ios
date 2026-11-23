@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import SwiftUI
 import FirebaseFirestore
 
 struct EventResponse: Codable, Identifiable {
@@ -77,12 +78,30 @@ enum AttendanceStatus: String, Codable, CaseIterable, Identifiable {
         case .unexcused: "Unentschuldigt"
         }
     }
+    
     static func suggested(from response: ResponseStatus?) -> AttendanceStatus {
         switch response {
+        case .yes: .present
         case .no: .excused
-        case .yes, .unsure, nil: .present
+        case .unsure, nil: .unexcused
         }
     }
+    
+    var systemImage: String {
+        switch self {
+        case .present: "checkmark.circle.fill"
+        case .excused: "minus.circle.fill"
+        case .unexcused: "xmark.circle.fill"
+        }
+    }
+    
+    var color: Color {
+            switch self {
+            case .present: .green
+            case .excused: .orange
+            case .unexcused: .red
+            }
+        }
 }
 
 extension EventResponse {
