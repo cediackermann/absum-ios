@@ -43,7 +43,6 @@ private struct EventDetailContent: View {
             Section {
                 Label {
                     Text(event.startAt, format: .dateTime.weekday(.wide).day().month(.wide))
-
                 } icon: {
                     Image(systemName: "calendar")
                 }
@@ -52,7 +51,7 @@ private struct EventDetailContent: View {
                 } icon: {
                     Image(systemName: "clock")
                 }
-
+                
                 if let meetAt = event.meetAt {
                     Label {
                         Text("Treffpunkt \(meetAt, format: .dateTime.hour().minute())")
@@ -60,7 +59,7 @@ private struct EventDetailContent: View {
                         Image(systemName: "figure.walk")
                     }
                 }
-
+                
                 if let location = event.location {
                     Label {
                         VStack(alignment: .leading, spacing: 2) {
@@ -75,38 +74,47 @@ private struct EventDetailContent: View {
                         Image(systemName: "mappin.and.ellipse")
                     }
                 }
-                
-                let attending = members(answered: .yes)
-                if !attending.isEmpty {
-                    Section("Zugesagt") {
-                        ForEach(attending) { member in
-                            Text(member.displayName)
-                        }
-                    }
-                }
-                
-                let maybeAttending = members(answered: .unsure)
-                if !maybeAttending.isEmpty {
-                    Section("Unsicher") {
-                        ForEach(maybeAttending) { member in
-                            Text(member.displayName)
-                        }
-                    }
-                }
-                
-                let notAttending = members(answered: .no)
-                if !notAttending.isEmpty {
-                    Section("Abgemeldet") {
-                        ForEach(notAttending) { member in
-                            Text(member.displayName)
-                        }
-                    }
-                }
             }
-
+            
             if let notes = event.notes {
                 Section("Notizen") {
                     Text(notes)
+                }
+            }
+                
+            let attending = members(answered: .yes)
+            if !attending.isEmpty {
+                Section("Zugesagt") {
+                    ForEach(attending) { member in
+                        Text(member.displayName)
+                    }
+                }
+            }
+            
+            let maybeAttending = members(answered: .unsure)
+            if !maybeAttending.isEmpty {
+                Section("Unsicher") {
+                    ForEach(maybeAttending) { member in
+                        Text(member.displayName)
+                    }
+                }
+            }
+            
+            let notAttending = members(answered: .no)
+            if !notAttending.isEmpty {
+                Section("Abgemeldet") {
+                    ForEach(notAttending) { member in
+                        Text(member.displayName)
+                    }
+                }
+            }
+            
+            let open = noAnswer
+            if !open.isEmpty {
+                Section("Keine Antwort") {
+                    ForEach(open) { member in
+                        Text(member.displayName)
+                    }
                 }
             }
         }
