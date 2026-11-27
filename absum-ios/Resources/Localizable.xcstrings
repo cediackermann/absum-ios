@@ -62,6 +62,9 @@
     "Alle Termine" : {
 
     },
+    "Änderbar bis %@" : {
+
+    },
     "Anderes" : {
 
     },
@@ -84,10 +87,16 @@
     "Annehmen" : {
 
     },
+    "Antwort konnte nicht gespeichert werden." : {
+
+    },
     "Antworten bis" : {
 
     },
     "Antworten konnten nicht geladen werden." : {
+
+    },
+    "Antworten sind gesperrt." : {
 
     },
     "Anwesend" : {
@@ -196,6 +205,9 @@
 
     },
     "Deine Anfrage wurde bereits gesendet." : {
+
+    },
+    "Deine Antwort" : {
 
     },
     "Den Code bekommst du von deinem Trainer." : {

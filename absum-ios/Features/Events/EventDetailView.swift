@@ -5,14 +5,13 @@
 //  Created by cediackermann on 22.11.2026.
 //
 
-import Foundation
 import SwiftUI
 
 struct EventDetailView: View {
     @Environment(EventService.self) private var eventService
-    
+
     let eventId: String
-    
+
     var body: some View {
         if let event = eventService.event(id: eventId) {
             EventDetailContent(event: event)
@@ -25,12 +24,15 @@ struct EventDetailView: View {
 
 private struct EventDetailContent: View {
     @Environment(AuthService.self) private var auth
-    
+
     @State private var responseService = EventResponsesService()
     @State private var roster = RosterService()
-    
+
+    @State private var isSaving = false
+    @State private var errorMessage: String?
+
     let event: Event
-    
+
     var body: some View {
         List {
             if event.status == .cancelled {
@@ -39,6 +41,8 @@ private struct EventDetailContent: View {
                         .foregroundStyle(.red)
                 }
             }
+
+            // MARK: Details
 
             Section {
                 Label {
@@ -51,7 +55,7 @@ private struct EventDetailContent: View {
                 } icon: {
                     Image(systemName: "clock")
                 }
-                
+
                 if let meetAt = event.meetAt {
                     Label {
                         Text("Treffpunkt \(meetAt, format: .dateTime.hour().minute())")
@@ -59,7 +63,7 @@ private struct EventDetailContent: View {
                         Image(systemName: "figure.walk")
                     }
                 }
-                
+
                 if let location = event.location {
                     Label {
                         VStack(alignment: .leading, spacing: 2) {
@@ -75,13 +79,30 @@ private struct EventDetailContent: View {
                     }
                 }
             }
-            
+
             if let notes = event.notes {
                 Section("Notizen") {
                     Text(notes)
                 }
             }
-                
+
+            // MARK: Your answer
+
+            if event.status == .scheduled {
+                Section {
+                    ResponsePicker(selection: myResponse) { status in
+                        Task { await answer(status) }
+                    }
+                    .disabled(!canAnswer)
+                } header: {
+                    Text("Deine Antwort")
+                } footer: {
+                    answerFooter
+                }
+            }
+
+            // MARK: Team
+
             let attending = members(answered: .yes)
             if !attending.isEmpty {
                 Section("Zugesagt") {
@@ -90,7 +111,7 @@ private struct EventDetailContent: View {
                     }
                 }
             }
-            
+
             let maybeAttending = members(answered: .unsure)
             if !maybeAttending.isEmpty {
                 Section("Unsicher") {
@@ -99,7 +120,7 @@ private struct EventDetailContent: View {
                     }
                 }
             }
-            
+
             let notAttending = members(answered: .no)
             if !notAttending.isEmpty {
                 Section("Abgemeldet") {
@@ -108,7 +129,7 @@ private struct EventDetailContent: View {
                     }
                 }
             }
-            
+
             let open = noAnswer
             if !open.isEmpty {
                 Section("Keine Antwort") {
@@ -129,14 +150,53 @@ private struct EventDetailContent: View {
         }
         .navigationBarTitleDisplayMode(.inline)
     }
-    
-    //MARK: - Lists
-    
+
+    // MARK: - Your answer
+
+    private var myResponse: ResponseStatus? {
+        guard let uid = auth.uid else { return nil }
+        return responseService.responses[uid]?.status
+    }
+
+    private var canAnswer: Bool {
+        guard event.status == .scheduled else { return false }
+        guard let lockAt = event.lockAt else { return true }
+        return lockAt > .now
+    }
+
+    @ViewBuilder
+    private var answerFooter: some View {
+        if let errorMessage {
+            Text(errorMessage)
+                .foregroundStyle(.red)
+        } else if !canAnswer {
+            Text("Antworten sind gesperrt.")
+        } else if let lockAt = event.lockAt {
+            Text("Änderbar bis \(lockAt, format: .dateTime.weekday().day().month().hour().minute())")
+        }
+    }
+
+    private func answer(_ status: ResponseStatus) async {
+        guard let uid = auth.uid, status != myResponse else { return }
+
+        isSaving = true
+        errorMessage = nil
+        defer { isSaving = false }
+
+        do {
+            try await responseService.setResponse(status, for: event, uid: uid)
+        } catch {
+            errorMessage = String(localized: "Antwort konnte nicht gespeichert werden.")
+        }
+    }
+
+    // MARK: - Lists
+
     private var activeMembers: [Membership] {
         roster.memberships
-            .filter { $0.status == .active}
+            .filter { $0.status == .active }
     }
-    
+
     private func members(answered status: ResponseStatus) -> [Membership] {
         activeMembers
             .filter { responseService.responses[$0.uid]?.status == status }
@@ -151,5 +211,8 @@ private struct EventDetailContent: View {
 }
 
 #Preview {
-    EventDetailView(eventId: "preview")
+    NavigationStack {
+        EventDetailView(eventId: "preview")
+    }
+    .environment(EventService())
 }

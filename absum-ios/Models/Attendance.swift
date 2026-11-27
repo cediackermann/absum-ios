@@ -23,7 +23,7 @@ struct EventResponse: Codable, Identifiable {
 }
 
 enum ResponseStatus: String, Codable, CaseIterable, Identifiable {
-    case yes, no, unsure
+    case yes, unsure , no 
 
     var id: Self { self }
 
@@ -42,6 +42,14 @@ enum ResponseStatus: String, Codable, CaseIterable, Identifiable {
         case .unsure: "questionmark.circle.fill"
         }
     }
+    
+    var color: Color {
+            switch self {
+            case .yes: .green
+            case .unsure: .orange
+            case .no: .red
+            }
+        }
 }
 
 struct EventReason: Codable, Identifiable {
@@ -94,14 +102,6 @@ enum AttendanceStatus: String, Codable, CaseIterable, Identifiable {
         case .unexcused: "xmark.circle.fill"
         }
     }
-    
-    var color: Color {
-            switch self {
-            case .present: .green
-            case .excused: .orange
-            case .unexcused: .red
-            }
-        }
 }
 
 extension EventResponse {
