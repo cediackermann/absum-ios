@@ -48,6 +48,7 @@ struct MainView: View {
                     systemImage: event.type.systemImage,
                     startAt: event.startAt,
                     endAt: event.endAt,
+                    lockAt: event.lockAt,
                     isCancelled: event.status == .cancelled,
                     myResponse: eventService.myResponses[id]?.rawValue
                 )

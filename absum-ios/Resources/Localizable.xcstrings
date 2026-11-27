@@ -87,6 +87,9 @@
     "Annehmen" : {
 
     },
+    "Antwort" : {
+
+    },
     "Antwort konnte nicht gespeichert werden." : {
 
     },
@@ -100,6 +103,9 @@
 
     },
     "Anwesend" : {
+
+    },
+    "Auf Termin antworten" : {
 
     },
     "Beginn" : {
@@ -558,6 +564,9 @@
           }
         }
       }
+    },
+    "Termin" : {
+
     },
     "Termin nicht gefunden" : {
 

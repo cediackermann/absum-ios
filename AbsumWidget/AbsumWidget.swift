@@ -7,6 +7,7 @@
 
 import WidgetKit
 import SwiftUI
+import AppIntents
 
 // MARK: - Timeline
 
@@ -88,11 +89,14 @@ private struct NextEventView: View {
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.red)
             } else {
-                Text(dayLabel(for: event.startAt, now: now))
-                    .font(.subheadline.weight(.semibold))
-                Text(event.startAt, format: .dateTime.hour().minute())
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                HStack(spacing: 4) {
+                    Text(dayLabel(for: event.startAt, now: now))
+                    Text(event.startAt, format: .dateTime.hour().minute())
+                        .foregroundStyle(.secondary)
+                }
+                .font(.caption.weight(.semibold))
+
+                AnswerButtons(event: event, now: now, size: 28)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -134,12 +138,75 @@ private struct EventListView: View {
                             .foregroundStyle(event.isCancelled ? .red : .secondary)
                             .lineLimit(1)
                     }
+
+                    Spacer(minLength: 0)
+
+                    if !event.isCancelled {
+                        AnswerButtons(event: event, now: now, size: 22)
+                    }
                 }
             }
 
             Spacer(minLength: 0)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+// MARK: - Answering
+
+/// The three answers, as the widget knows them.
+/// (ResponseStatus lives in a file that imports Firebase, which the widget doesn't link.)
+private enum WidgetAnswer: String, CaseIterable {
+    case yes, unsure, no
+
+    var systemImage: String {
+        switch self {
+        case .yes: "checkmark.circle.fill"
+        case .unsure: "questionmark.circle.fill"
+        case .no: "xmark.circle.fill"
+        }
+    }
+
+    var color: Color {
+        switch self {
+        case .yes: .green
+        case .unsure: .orange
+        case .no: .red
+        }
+    }
+
+    var title: LocalizedStringResource {
+        switch self {
+        case .yes: "Zusage"
+        case .unsure: "Unsicher"
+        case .no: "Absage"
+        }
+    }
+}
+
+private struct AnswerButtons: View {
+    let event: WidgetEvent
+    let now: Date
+    var size: CGFloat = 26
+
+    var body: some View {
+        HStack(spacing: 6) {
+            ForEach(WidgetAnswer.allCases, id: \.self) { answer in
+                let isSelected = event.myResponse == answer.rawValue
+
+                Button(intent: RespondIntent(eventId: event.id, response: answer.rawValue)) {
+                    Image(systemName: answer.systemImage)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: size, height: size)
+                        .foregroundStyle(isSelected ? answer.color : answer.color.opacity(0.3))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text(answer.title))
+            }
+        }
+        .disabled(!event.canAnswer(at: now))
     }
 }
 
@@ -189,13 +256,13 @@ extension WidgetEvent {
         let start = Calendar.current.date(bySettingHour: 18, minute: 0, second: 0, of: .now) ?? .now
         return [
             WidgetEvent(id: "1", title: "Training", teamName: "U20 Männer", systemImage: "figure.run",
-                        startAt: start, endAt: start.addingTimeInterval(90 * 60), isCancelled: false, myResponse: nil),
+                        startAt: start, endAt: start.addingTimeInterval(90 * 60), lockAt: nil, isCancelled: false, myResponse: "yes"),
             WidgetEvent(id: "2", title: "Heimspiel", teamName: "U20 Männer", systemImage: "sportscourt",
                         startAt: start.addingTimeInterval(2 * 86_400), endAt: start.addingTimeInterval(2 * 86_400 + 3 * 3600),
-                        isCancelled: false, myResponse: nil),
+                        lockAt: nil, isCancelled: false, myResponse: nil),
             WidgetEvent(id: "3", title: "Training", teamName: "Herren 2", systemImage: "figure.run",
                         startAt: start.addingTimeInterval(3 * 86_400), endAt: start.addingTimeInterval(3 * 86_400 + 5400),
-                        isCancelled: true, myResponse: nil)
+                        lockAt: nil, isCancelled: true, myResponse: nil)
         ]
     }
 }
