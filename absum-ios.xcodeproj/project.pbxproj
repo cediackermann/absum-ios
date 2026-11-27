@@ -10,6 +10,9 @@
 		EA357DD13083A2B8007855EA /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = EA357DD03083A2B8007855EA /* FirebaseAuth */; };
 		EA357DD33083A2BE007855EA /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = EA357DD23083A2BE007855EA /* FirebaseFirestore */; };
 		EA357DD53083A2C5007855EA /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = EA357DD43083A2C5007855EA /* FirebaseMessaging */; };
+		EA5C52A830B984AC00B46E60 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EA5C52A730B984AC00B46E60 /* WidgetKit.framework */; };
+		EA5C52AA30B984AC00B46E60 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EA5C52A930B984AC00B46E60 /* SwiftUI.framework */; };
+		EA5C52B730B984AE00B46E60 /* AbsumWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = EA5C52A630B984AC00B46E60 /* AbsumWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXBuildRule section */
@@ -25,6 +28,13 @@
 /* End PBXBuildRule section */
 
 /* Begin PBXContainerItemProxy section */
+		EA5C52B530B984AE00B46E60 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EAE9C93E307D66D900766938 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EA5C52A530B984AC00B46E60;
+			remoteInfo = AbsumWidgetExtension;
+		};
 		EAE9C954307D66DA00766938 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = EAE9C93E307D66D900766938 /* Project object */;
@@ -41,13 +51,43 @@
 		};
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		EA5C52B830B984AE00B46E60 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = "";
+			dstSubfolder = PlugIns;
+			files = (
+				EA5C52B730B984AE00B46E60 /* AbsumWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		EA5C52A630B984AC00B46E60 /* AbsumWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = AbsumWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		EA5C52A730B984AC00B46E60 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		EA5C52A930B984AC00B46E60 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		EA5C52BD30B9858100B46E60 /* AbsumWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AbsumWidgetExtension.entitlements; sourceTree = "<group>"; };
 		EAE9C946307D66D900766938 /* absum-ios.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "absum-ios.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		EAE9C953307D66DA00766938 /* absum-iosTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "absum-iosTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		EAE9C95D307D66DA00766938 /* absum-iosUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "absum-iosUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		EA5C52BC30B984AE00B46E60 /* Exceptions for "AbsumWidget" folder in "AbsumWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = EA5C52A530B984AC00B46E60 /* AbsumWidgetExtension */;
+		};
+		EA5C52C230B9867900B46E60 /* Exceptions for "absum-ios" folder in "AbsumWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Shared/Widget/WidgetSnapshot.swift,
+			);
+			target = EA5C52A530B984AC00B46E60 /* AbsumWidgetExtension */;
+		};
 		EAD8A1B13097DC6C004F4DA8 /* Exceptions for "absum-ios" folder in "absum-ios" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -58,10 +98,19 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		EA5C52AB30B984AC00B46E60 /* AbsumWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				EA5C52BC30B984AE00B46E60 /* Exceptions for "AbsumWidget" folder in "AbsumWidgetExtension" target */,
+			);
+			path = AbsumWidget;
+			sourceTree = "<group>";
+		};
 		EAE9C948307D66D900766938 /* absum-ios */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				EAD8A1B13097DC6C004F4DA8 /* Exceptions for "absum-ios" folder in "absum-ios" target */,
+				EA5C52C230B9867900B46E60 /* Exceptions for "absum-ios" folder in "AbsumWidgetExtension" target */,
 			);
 			path = "absum-ios";
 			sourceTree = "<group>";
@@ -79,6 +128,13 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		EA5C52A330B984AC00B46E60 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+				EA5C52AA30B984AC00B46E60 /* SwiftUI.framework in Frameworks */,
+				EA5C52A830B984AC00B46E60 /* WidgetKit.framework in Frameworks */,
+			);
+		};
 		EAE9C943307D66D900766938 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
@@ -103,6 +159,8 @@
 		EA357DCF3083A2B8007855EA /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				EA5C52A730B984AC00B46E60 /* WidgetKit.framework */,
+				EA5C52A930B984AC00B46E60 /* SwiftUI.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -110,9 +168,11 @@
 		EAE9C93D307D66D900766938 = {
 			isa = PBXGroup;
 			children = (
+				EA5C52BD30B9858100B46E60 /* AbsumWidgetExtension.entitlements */,
 				EAE9C948307D66D900766938 /* absum-ios */,
 				EAE9C956307D66DA00766938 /* absum-iosTests */,
 				EAE9C960307D66DA00766938 /* absum-iosUITests */,
+				EA5C52AB30B984AC00B46E60 /* AbsumWidget */,
 				EA357DCF3083A2B8007855EA /* Frameworks */,
 				EAE9C947307D66D900766938 /* Products */,
 			);
@@ -124,6 +184,7 @@
 				EAE9C946307D66D900766938 /* absum-ios.app */,
 				EAE9C953307D66DA00766938 /* absum-iosTests.xctest */,
 				EAE9C95D307D66DA00766938 /* absum-iosUITests.xctest */,
+				EA5C52A630B984AC00B46E60 /* AbsumWidgetExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -131,6 +192,24 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		EA5C52A530B984AC00B46E60 /* AbsumWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EA5C52BB30B984AE00B46E60 /* Build configuration list for PBXNativeTarget "AbsumWidgetExtension" */;
+			buildPhases = (
+				EA5C52A230B984AC00B46E60 /* Sources */,
+				EA5C52A330B984AC00B46E60 /* Frameworks */,
+				EA5C52A430B984AC00B46E60 /* Resources */,
+			);
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				EA5C52AB30B984AC00B46E60 /* AbsumWidget */,
+			);
+			name = AbsumWidgetExtension;
+			productName = AbsumWidgetExtension;
+			productReference = EA5C52A630B984AC00B46E60 /* AbsumWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		EAE9C945307D66D900766938 /* absum-ios */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = EAE9C965307D66DA00766938 /* Build configuration list for PBXNativeTarget "absum-ios" */;
@@ -138,9 +217,13 @@
 				EAE9C942307D66D900766938 /* Sources */,
 				EAE9C943307D66D900766938 /* Frameworks */,
 				EAE9C944307D66D900766938 /* Resources */,
+				EA5C52B830B984AE00B46E60 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 				EAD8A1B6309889B7004F4DA8 /* PBXBuildRule */,
+			);
+			dependencies = (
+				EA5C52B630B984AE00B46E60 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				EAE9C948307D66D900766938 /* absum-ios */,
@@ -204,9 +287,12 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2700;
+				LastSwiftUpdateCheck = 2720;
 				LastUpgradeCheck = 2710;
 				TargetAttributes = {
+					EA5C52A530B984AC00B46E60 = {
+						CreatedOnToolsVersion = 27.2;
+					};
 					EAE9C945307D66D900766938 = {
 						CreatedOnToolsVersion = 27.0;
 					};
@@ -241,11 +327,17 @@
 				EAE9C945307D66D900766938 /* absum-ios */,
 				EAE9C952307D66DA00766938 /* absum-iosTests */,
 				EAE9C95C307D66DA00766938 /* absum-iosUITests */,
+				EA5C52A530B984AC00B46E60 /* AbsumWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		EA5C52A430B984AC00B46E60 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
 		EAE9C944307D66D900766938 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
@@ -264,6 +356,11 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		EA5C52A230B984AC00B46E60 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
 		EAE9C942307D66D900766938 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			files = (
@@ -282,6 +379,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		EA5C52B630B984AE00B46E60 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = EA5C52A530B984AC00B46E60 /* AbsumWidgetExtension */;
+			targetProxy = EA5C52B530B984AE00B46E60 /* PBXContainerItemProxy */;
+		};
 		EAE9C955307D66DA00766938 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = EAE9C945307D66D900766938 /* absum-ios */;
@@ -295,6 +397,72 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		EA5C52B930B984AE00B46E60 /* Debug configuration for PBXNativeTarget "AbsumWidgetExtension" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = AbsumWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 85QLX8TWWU;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AbsumWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = AbsumWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.cediackermann.absum.AbsumWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		EA5C52BA30B984AE00B46E60 /* Release configuration for PBXNativeTarget "AbsumWidgetExtension" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ENTITLEMENTS = AbsumWidgetExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 85QLX8TWWU;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AbsumWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = AbsumWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.cediackermann.absum.AbsumWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		EAE9C963307D66DA00766938 /* Debug configuration for PBXProject "absum-ios" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -449,6 +617,7 @@
 				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.cediackermann.absum;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
@@ -486,6 +655,7 @@
 				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.cediackermann.absum;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
@@ -504,7 +674,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 85QLX8TWWU;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.6;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "cediackermann.absum-iosTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -526,7 +696,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 85QLX8TWWU;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.6;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "cediackermann.absum-iosTests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -547,6 +717,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 85QLX8TWWU;
 				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.6;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "cediackermann.absum-iosUITests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -567,6 +738,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 85QLX8TWWU;
 				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.6;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "cediackermann.absum-iosUITests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -583,6 +755,14 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		EA5C52BB30B984AE00B46E60 /* Build configuration list for PBXNativeTarget "AbsumWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EA5C52B930B984AE00B46E60 /* Debug configuration for PBXNativeTarget "AbsumWidgetExtension" */,
+				EA5C52BA30B984AE00B46E60 /* Release configuration for PBXNativeTarget "AbsumWidgetExtension" */,
+			);
+			defaultConfigurationName = Release;
+		};
 		EAE9C941307D66D900766938 /* Build configuration list for PBXProject "absum-ios" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

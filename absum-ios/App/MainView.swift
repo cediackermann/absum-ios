@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import WidgetKit
 
 struct MainView: View {
     @Environment(AuthenticationViewModel.self) private var viewModel
@@ -27,5 +28,30 @@ struct MainView: View {
         .task(id: Set(clubService.teams.keys)) {
             eventService.sync(teamIds: Set(clubService.teams.keys))
         }
+        .onChange(of: widgetEvents, initial: true) { _, events in
+            WidgetStore.save(WidgetSnapshot(events: events, updatedAt: .now))
+            print("Widget snapshot:", WidgetStore.load()?.events.map(\.title) ?? [])
+            WidgetCenter.shared.reloadAllTimelines()
+        }
     }
+    
+    private var widgetEvents: [WidgetEvent] {
+        eventService.events
+            .filter { $0.endAt > .now }
+            .prefix(5)
+            .compactMap { event in
+                guard let id = event.id else { return nil }
+                return WidgetEvent(
+                    id: id,
+                    title: event.title,
+                    teamName: clubService.teams[event.teamId]?.name ?? "",
+                    systemImage: event.type.systemImage,
+                    startAt: event.startAt,
+                    endAt: event.endAt,
+                    isCancelled: event.status == .cancelled,
+                    myResponse: nil
+                )
+            }
+    }
+
 }

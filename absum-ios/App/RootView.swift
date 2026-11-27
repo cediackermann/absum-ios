@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import WidgetKit
 
 struct RootView: View {
     @Environment(AuthService.self) private var auth
@@ -34,6 +35,8 @@ struct RootView: View {
             } else {
                 clubService.stop()
                 eventService.stop()
+                WidgetStore.save(WidgetSnapshot(events: [], updatedAt: .now))
+                WidgetCenter.shared.reloadAllTimelines()
             }
         }
         .onOpenURL { url in
