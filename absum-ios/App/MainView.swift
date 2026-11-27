@@ -12,6 +12,8 @@ struct MainView: View {
     @Environment(AuthenticationViewModel.self) private var viewModel
     @Environment(ClubService.self) private var clubService
     @Environment(EventService.self) private var eventService
+    @Environment(\.scenePhase) private var scenePhase
+
 
     var body: some View {
         TabView {
@@ -32,6 +34,14 @@ struct MainView: View {
             WidgetStore.save(WidgetSnapshot(events: events, updatedAt: .now))
             print("Widget snapshot:", WidgetStore.load()?.events.map(\.title) ?? [])
             WidgetCenter.shared.reloadAllTimelines()
+        }
+        .task(id: eventService.events.map(\.id)) {
+            await eventService.sendPendingWidgetAnswers()
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active {
+                Task { await eventService.sendPendingWidgetAnswers() }
+            }
         }
     }
     

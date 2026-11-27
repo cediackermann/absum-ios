@@ -145,6 +145,46 @@ final class EventService {
                 }
             }
     }
+    
+    // MARK: - Widget answers
+
+    func sendPendingWidgetAnswers() async {
+        guard let uid else { return }
+        let pending = WidgetStore.pendingAnswers()
+        guard !pending.isEmpty else { return }
+
+        var finished: [PendingAnswer] = []
+
+        for answer in pending {
+            guard let event = event(id: answer.eventId), let eventId = event.id,
+                  let status = ResponseStatus(rawValue: answer.response) else {
+                if answer.tappedAt < .now.addingTimeInterval(-7 * 86_400) {
+                    finished.append(answer)
+                }
+                continue
+            }
+
+            let response = EventResponse.make(
+                for: event, uid: uid, status: status,
+                writtenBy: uid, clientTime: answer.tappedAt
+            )
+
+            do {
+                try await Firestore.firestore()
+                    .collection("events").document(eventId)
+                    .collection("responses").document(uid)
+                    .setData(Firestore.Encoder().encode(response))
+                finished.append(answer)
+            } catch {
+                let code = (error as NSError).code
+                if code == FirestoreErrorCode.permissionDenied.rawValue {
+                    finished.append(answer)
+                }
+            }
+        }
+
+        WidgetStore.removePending(finished)
+    }
 
     private func report(_ error: Error) {
         #if DEBUG

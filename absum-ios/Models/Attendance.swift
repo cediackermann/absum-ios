@@ -105,7 +105,8 @@ enum AttendanceStatus: String, Codable, CaseIterable, Identifiable {
 }
 
 extension EventResponse {
-    static func make(for event: Event, uid: String, status: ResponseStatus, writtenBy writer: String) -> EventResponse {
+    static func make(for event: Event, uid: String, status: ResponseStatus,
+                     writtenBy writer: String, clientTime: Date = .now) -> EventResponse {
         EventResponse(
             id: nil,
             uid: uid,
@@ -114,7 +115,7 @@ extension EventResponse {
             eventStartAt: event.startAt,
             status: status,
             setByStaff: uid != writer,
-            clientTime: .now,
+            clientTime: clientTime,
             updatedAt: nil,
             updatedBy: writer
         )
