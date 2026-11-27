@@ -43,6 +43,12 @@ struct MainView: View {
                 Task { await eventService.sendPendingWidgetAnswers() }
             }
         }
+        .task {
+            await ReminderScheduler.requestPermission()
+        }
+        .task(id: reminderItems) {
+            await ReminderScheduler.reschedule(reminderItems)
+        }
     }
     
     private var widgetEvents: [WidgetEvent] {
@@ -63,5 +69,23 @@ struct MainView: View {
                     myResponse: eventService.myResponses[id]?.rawValue
                 )
             }
+    }
+    
+    private var reminderItems: [ReminderScheduler.Item] {
+        eventService.events.compactMap { event in
+            guard let id = event.id,
+                  event.status == .scheduled,
+                  let fireAt = event.reminderAt, fireAt > .now,
+                  eventService.myResponses[id] == nil
+            else { return nil }
+
+            return ReminderScheduler.Item(
+                eventId: id,
+                title: event.title,
+                teamName: clubService.teams[event.teamId]?.name ?? "",
+                startAt: event.startAt,
+                fireAt: fireAt
+            )
+        }
     }
 }

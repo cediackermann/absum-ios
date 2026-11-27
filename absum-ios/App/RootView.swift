@@ -37,6 +37,7 @@ struct RootView: View {
                 eventService.stop()
                 WidgetStore.save(WidgetSnapshot(events: [], updatedAt: .now))
                 WidgetCenter.shared.reloadAllTimelines()
+                await ReminderScheduler.removeAll()
             }
         }
         .onOpenURL { url in
