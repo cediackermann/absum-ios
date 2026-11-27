@@ -1,6 +1,9 @@
 {
   "sourceLanguage" : "de",
   "strings" : {
+    "%@ vorher" : {
+
+    },
     "%lld Min. vorher" : {
 
     },
@@ -276,6 +279,9 @@
     "Entschuldigt" : {
 
     },
+    "Erinnerung" : {
+
+    },
     "Erstelle ein Konto, um deinem Team beizutreten." : {
       "localizations" : {
         "en" : {
@@ -313,6 +319,9 @@
       }
     },
     "Kein" : {
+
+    },
+    "Keine" : {
 
     },
     "Keine Antwort" : {

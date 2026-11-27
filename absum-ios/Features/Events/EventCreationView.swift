@@ -41,9 +41,15 @@ struct EventCreationView: View {
                         }
                     }
                     Picker("Antworten bis", selection: $viewModel.lockOffset) {
-                        Text("Start").tag(Int?.none)
+                        Text("Start").tag(Int?.some(0))
                         ForEach([15, 30, 45, 60, 90, 120], id: \.self) { minutes in
                             Text("\(minutes) Min. vorher").tag(Int?.some(minutes))
+                        }
+                    }
+                    Picker("Erinnerung", selection: $viewModel.reminderOffset) {
+                        Text("Keine").tag(Int?.none)
+                        ForEach(reminderOptions, id: \.self) { minutes in
+                            Text("\(Self.format(minutes)) vorher").tag(Int?.some(minutes))
                         }
                     }
                 }
@@ -100,6 +106,18 @@ struct EventCreationView: View {
         case locationName
         case locationAddress
         case notes
+    }
+    
+    /// The choices, plus the team's default if it isn't one of them (otherwise the picker shows nothing).
+    private var reminderOptions: [Int] {
+        let options = [60, 3 * 60, 6 * 60, 24 * 60, 2 * 24 * 60]
+        return Set(options + [viewModel.reminderOffset].compactMap { $0 }).sorted()
+    }
+
+    /// 360 → "6 Std.", 1440 → "1 Tag"
+    private static func format(_ minutes: Int) -> String {
+        Duration.seconds(minutes * 60)
+            .formatted(.units(allowed: [.days, .hours, .minutes], width: .abbreviated))
     }
 }
 
