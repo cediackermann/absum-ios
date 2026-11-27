@@ -49,9 +49,8 @@ struct MainView: View {
                     startAt: event.startAt,
                     endAt: event.endAt,
                     isCancelled: event.status == .cancelled,
-                    myResponse: nil
+                    myResponse: eventService.myResponses[id]?.rawValue
                 )
             }
     }
-
 }

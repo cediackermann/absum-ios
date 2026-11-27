@@ -19,9 +19,11 @@ final class EventService {
     private(set) var uid: String?
     private(set) var isLoading = false
     private(set) var errorMessage: String?
+    private(set) var myResponses: [String: ResponseStatus] = [:]
 
     private var eventsByTeam: [String: [Event]] = [:]
     private var listeners: [String: ListenerRegistration] = [:]
+    private var myResponsesListener: ListenerRegistration?
 
     var events: [Event] {
         eventsByTeam.values.flatMap { $0 }.sorted { $0.startAt < $1.startAt }
@@ -37,6 +39,7 @@ final class EventService {
         guard self.uid != uid else { return }
         stop()
         self.uid = uid
+        listenToMyResponses(uid: uid)
     }
 
     func stop() {
@@ -46,6 +49,9 @@ final class EventService {
         isLoading = false
         errorMessage = nil
         uid = nil
+        myResponsesListener?.remove()
+        myResponsesListener = nil
+        myResponses = [:]
     }
 
     func sync(teamIds: Set<String>) {
@@ -110,6 +116,34 @@ final class EventService {
             }
 
         listeners[teamId] = listener
+    }
+    
+    private func listenToMyResponses(uid: String) {
+        let startOfToday = Calendar.current.startOfDay(for: .now)
+
+        myResponsesListener = Firestore.firestore()
+            .collectionGroup("responses")
+            .whereField("uid", isEqualTo: uid)
+            .whereField("eventStartAt", isGreaterThanOrEqualTo: Timestamp(date: startOfToday))
+            .addSnapshotListener { [weak self] snapshot, error in
+                if let error {
+                    Task { @MainActor in self?.report(error) }
+                    return
+                }
+
+                var byEvent: [String: ResponseStatus] = [:]
+                for document in snapshot?.documents ?? [] {
+                    guard let eventId = document.reference.parent.parent?.documentID,
+                          let response = try? document.data(as: EventResponse.self)
+                    else { continue }
+                    byEvent[eventId] = response.status
+                }
+
+                Task { @MainActor in
+                    guard let self, self.uid == uid else { return }
+                    self.myResponses = byEvent
+                }
+            }
     }
 
     private func report(_ error: Error) {
