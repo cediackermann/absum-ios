@@ -62,6 +62,7 @@ final class EventResponsesService {
         eventResponsesListener?.remove()
         eventResponsesListener = nil
         responses = [:]
+        eventId = nil
     }
     
     func setResponse(_ status: ResponseStatus, for event: Event, uid: String) async throws {

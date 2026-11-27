@@ -56,6 +56,7 @@ final class RosterService {
         membershipsListener?.remove()
         membershipsListener = nil
         memberships = []
+        teamId = nil
     }
     
     //MARK: - Private
