@@ -221,6 +221,12 @@ describe('responses', () => {
     await assertSucceeds(getDocs(collection(as('p1'), 'events/E1/responses')));
     await assertFails(getDocs(collection(as('outsider'), 'events/E1/responses')));
   });
+  it('a user lists their own responses across events; not someone else\'s', async () => {
+    const mine = (db, uid) => query(collectionGroup(db, 'responses'),
+      where('uid', '==', uid), where('eventStartAt', '>=', ts(now)));
+    await assertSucceeds(getDocs(mine(as('p2'), 'p2')));
+    await assertFails(getDocs(mine(as('p1'), 'p2')));
+  });
 });
 
 describe('reasons', () => {

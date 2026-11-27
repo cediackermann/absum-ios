@@ -25,7 +25,15 @@
         { "fieldPath": "clubId", "order": "ASCENDING" },
         { "fieldPath": "eventStartAt", "order": "ASCENDING" }
       ]
-    }
+    },
+    {
+    "collectionGroup": "responses",
+    "queryScope": "COLLECTION_GROUP",
+    "fields": [
+      { "fieldPath": "uid", "order": "ASCENDING" },
+      { "fieldPath": "eventStartAt", "order": "ASCENDING" }
+    ]
+  }
   ],
   "fieldOverrides": [
     {
