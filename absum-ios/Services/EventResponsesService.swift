@@ -76,6 +76,26 @@ final class EventResponsesService {
             .setData(Firestore.Encoder().encode(response))
     }
     
+    nonisolated static func send(_ answer: ReminderScheduler.Answer, uid: String, clientTime: Date) async throws {
+        let response = EventResponse(
+            id: nil,
+            uid: uid,
+            teamId: answer.teamId,
+            clubId: answer.clubId,
+            eventStartAt: answer.startAt,
+            status: answer.status,
+            setByStaff: false,
+            clientTime: clientTime,
+            updatedAt: nil,
+            updatedBy: uid
+        )
+
+        try await Firestore.firestore()
+            .collection("events").document(answer.eventId)
+            .collection("responses").document(uid)
+            .setData(Firestore.Encoder().encode(response))
+    }
+
     //MARK: - Private
     private func report(_ error: Error) {
 #if DEBUG

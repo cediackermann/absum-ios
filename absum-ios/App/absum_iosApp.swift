@@ -17,6 +17,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
         UNUserNotificationCenter.current().delegate = self
+        ReminderScheduler.registerCategories()
         return true
     }
 
@@ -31,8 +32,28 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         _ center: UNUserNotificationCenter,
         didReceive response: UNNotificationResponse
     ) async {
+        if let answer = ReminderScheduler.answer(from: response) {
+            await send(answer)
+            return
+        }
         guard let eventId = response.notification.request.content.userInfo["eventId"] as? String else { return }
         await MainActor.run { AppRouter.shared.openEvent(eventId) }
+    }
+
+    private nonisolated func send(_ answer: ReminderScheduler.Answer) async {
+        WidgetStore.recordAnswer(eventId: answer.eventId, response: answer.status.rawValue)
+        guard let uid = Auth.auth().currentUser?.uid,
+              let pending = WidgetStore.pendingAnswers().first(where: { $0.eventId == answer.eventId })
+        else { return }
+
+        do {
+            try await EventResponsesService.send(answer, uid: uid, clientTime: pending.tappedAt)
+            WidgetStore.removePending([pending])
+        } catch {
+            if (error as NSError).code == FirestoreErrorCode.permissionDenied.rawValue {
+                WidgetStore.removePending([pending])
+            }
+        }
     }
 }
 

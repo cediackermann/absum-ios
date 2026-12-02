@@ -84,6 +84,8 @@ struct MainView: View {
 
             return ReminderScheduler.Item(
                 eventId: id,
+                teamId: event.teamId,
+                clubId: event.clubId,
                 title: event.title,
                 teamName: clubService.teams[event.teamId]?.name ?? "",
                 startAt: event.startAt,
