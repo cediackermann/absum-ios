@@ -46,13 +46,19 @@ struct AbsumWidgetEntryView: View {
     let entry: EventsEntry
 
     var body: some View {
-        if entry.events.isEmpty {
-            EmptyWidgetView()
-        } else {
-            switch family {
-            case .systemSmall:
+        switch family {
+        case .accessoryInline:
+            InlineView(event: entry.events.first, now: entry.date)
+        case .accessoryCircular:
+            CircularView(event: entry.events.first, now: entry.date)
+        case .accessoryRectangular:
+            RectangularView(event: entry.events.first, now: entry.date)
+        default:
+            if entry.events.isEmpty {
+                EmptyWidgetView()
+            } else if family == .systemSmall {
                 NextEventView(event: entry.events[0], now: entry.date)
-            default:
+            } else {
                 EventListView(
                     events: Array(entry.events.prefix(family == .systemLarge ? 5 : 3)),
                     now: entry.date
@@ -155,8 +161,6 @@ private struct EventListView: View {
 
 // MARK: - Answering
 
-/// The three answers, as the widget knows them.
-/// (ResponseStatus lives in a file that imports Firebase, which the widget doesn't link.)
 private enum WidgetAnswer: String, CaseIterable {
     case yes, unsure, no
 
@@ -224,7 +228,6 @@ private struct EmptyWidgetView: View {
     }
 }
 
-/// "Heute", "Morgen", otherwise the short weekday ("Do.").
 private func dayLabel(for date: Date, now: Date) -> String {
     let calendar = Calendar.current
     if calendar.isDate(date, inSameDayAs: now) { return String(localized: "Heute") }
@@ -245,7 +248,89 @@ struct AbsumWidget: Widget {
         }
         .configurationDisplayName("Nächste Termine")
         .description("Zeigt die nächsten Termine deiner Teams.")
-        .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
+        .supportedFamilies([
+            .systemSmall, .systemMedium, .systemLarge,
+            .accessoryInline, .accessoryCircular, .accessoryRectangular
+        ])
+    }
+}
+
+// MARK: - Lock Screen
+
+private struct InlineView: View {
+    let event: WidgetEvent?
+    let now: Date
+
+    var body: some View {
+        if let event {
+            Label {
+                Text("\(event.title) · \(dayLabel(for: event.startAt, now: now)) \(event.startAt, format: .dateTime.hour().minute())")
+            } icon: {
+                Image(systemName: event.systemImage)
+            }
+        } else {
+            Label("Keine Termine", systemImage: "calendar")
+        }
+    }
+}
+
+private struct CircularView: View {
+    let event: WidgetEvent?
+    let now: Date
+
+    var body: some View {
+        ZStack {
+            AccessoryWidgetBackground()
+
+            if let event {
+                VStack(spacing: 1) {
+                    Image(systemName: event.systemImage)
+                        .font(.body)
+                    Group {
+                        if Calendar.current.isDate(event.startAt, inSameDayAs: now) {
+                            Text(event.startAt, format: .dateTime.hour().minute())
+                        } else {
+                            Text(event.startAt, format: .dateTime.weekday(.abbreviated))
+                        }
+                    }
+                    .font(.system(size: 12, weight: .semibold))
+                    .minimumScaleFactor(0.7)
+                }
+            } else {
+                Image(systemName: "calendar")
+            }
+        }
+        .widgetAccentable()
+    }
+}
+
+private struct RectangularView: View {
+    let event: WidgetEvent?
+    let now: Date
+
+    var body: some View {
+        if let event {
+            VStack(alignment: .leading, spacing: 2) {
+                Label(event.title, systemImage: event.systemImage)
+                    .font(.headline)
+                    .lineLimit(1)
+                    .widgetAccentable()
+
+                Text("\(dayLabel(for: event.startAt, now: now)) \(event.startAt, format: .dateTime.hour().minute())")
+                    .font(.caption)
+
+                if event.isCancelled {
+                    Text("Abgesagt")
+                        .font(.caption.weight(.semibold))
+                } else {
+                    AnswerButtons(event: event, now: now, size: 18)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        } else {
+            Label("Keine Termine", systemImage: "calendar")
+                .font(.headline)
+        }
     }
 }
 
