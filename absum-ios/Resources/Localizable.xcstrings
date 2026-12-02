@@ -8,14 +8,34 @@
             "state" : "new",
             "value" : "%1$@ · %2$@. Kommst du?"
           }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@. Are you coming?"
+          }
         }
       }
     },
     "%@ vorher" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ before"
+          }
+        }
+      }
     },
     "%lld Min. vorher" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min before"
+          }
+        }
+      }
     },
     "Abbrechen" : {
       "localizations" : {
@@ -28,13 +48,34 @@
       }
     },
     "Abgemeldet" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not attending"
+          }
+        }
+      }
     },
     "Abgesagt" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelled"
+          }
+        }
+      }
     },
     "Ablehnen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decline"
+          }
+        }
+      }
     },
     "Abmelden" : {
       "localizations" : {
@@ -47,7 +88,14 @@
       }
     },
     "Absage" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decline"
+          }
+        }
+      }
     },
     "Absum" : {
       "localizations" : {
@@ -60,7 +108,14 @@
       }
     },
     "Addresse" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Address"
+          }
+        }
+      }
     },
     "Admin" : {
       "localizations" : {
@@ -73,22 +128,64 @@
       }
     },
     "Aktivität" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activity"
+          }
+        }
+      }
     },
     "Alle Termine" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All events"
+          }
+        }
+      }
     },
     "Änderbar bis %@" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can be changed until %@"
+          }
+        }
+      }
     },
     "Anderes" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other"
+          }
+        }
+      }
     },
     "Anfrage gesendet" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Request sent"
+          }
+        }
+      }
     },
     "Anfragen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requests"
+          }
+        }
+      }
     },
     "Anmelden" : {
       "localizations" : {
@@ -101,31 +198,94 @@
       }
     },
     "Annehmen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accept"
+          }
+        }
+      }
     },
     "Antwort" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Response"
+          }
+        }
+      }
     },
     "Antwort konnte nicht gespeichert werden." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Response could not be saved."
+          }
+        }
+      }
     },
     "Antworten bis" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Respond by"
+          }
+        }
+      }
     },
     "Antworten konnten nicht geladen werden." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Responses could not be loaded."
+          }
+        }
+      }
     },
     "Antworten sind gesperrt." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Responses are locked."
+          }
+        }
+      }
     },
     "Anwesend" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Present"
+          }
+        }
+      }
     },
     "Auf Termin antworten" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Respond to event"
+          }
+        }
+      }
     },
     "Beginn" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start"
+          }
+        }
+      }
     },
     "Bereits ein Konto?" : {
       "localizations" : {
@@ -198,13 +358,34 @@
       }
     },
     "Code" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code"
+          }
+        }
+      }
     },
     "Das Ablaufdatum ist ungültig." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The expiration date is invalid."
+          }
+        }
+      }
     },
     "Datum" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Date"
+          }
+        }
+      }
     },
     "Dazu hast du keine Berechtigung." : {
       "localizations" : {
@@ -228,16 +409,44 @@
       }
     },
     "Dein Trainer muss deine Anfrage noch bestätigen." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your coach still needs to confirm your request."
+          }
+        }
+      }
     },
     "Deine Anfrage wurde bereits gesendet." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your request has already been sent."
+          }
+        }
+      }
     },
     "Deine Antwort" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your response"
+          }
+        }
+      }
     },
     "Den Code bekommst du von deinem Trainer." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You get the code from your coach."
+          }
+        }
+      }
     },
     "Der Name muss zwischen 1 und 80 Zeichen lang sein." : {
       "localizations" : {
@@ -250,25 +459,74 @@
       }
     },
     "Die Personennummer darf nur Ziffern enthalten." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The person number may only contain digits."
+          }
+        }
+      }
     },
     "Diese Einladung ist abgelaufen oder wurde zurückgezogen." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This invitation has expired or was withdrawn."
+          }
+        }
+      }
     },
     "Diese Personen fehlen im Export. Tippe auf eine Person, um ihre J+S-Personennummer einzutragen." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "These people are missing from the export. Tap a person to enter their J+S person number."
+          }
+        }
+      }
     },
     "Diesen Code gibt es nicht. Prüfe die Eingabe." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This code doesn't exist. Check your input."
+          }
+        }
+      }
     },
     "Dieser Termin wurde abgesagt." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This event has been cancelled."
+          }
+        }
+      }
     },
     "Du bist bereits Mitglied dieses Teams." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You are already a member of this team."
+          }
+        }
+      }
     },
     "Du bist jetzt Mitglied des Teams." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You are now a member of the team."
+          }
+        }
+      }
     },
     "Du bist nicht angemeldet." : {
       "localizations" : {
@@ -281,10 +539,24 @@
       }
     },
     "Du darfst in diesem Team keine Termine erstellen." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You are not allowed to create events in this team."
+          }
+        }
+      }
     },
     "Du kannst diesem Team nicht mehr selbst beitreten." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can no longer join this team yourself."
+          }
+        }
+      }
     },
     "E-Mail" : {
       "localizations" : {
@@ -297,13 +569,34 @@
       }
     },
     "Ende" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "End"
+          }
+        }
+      }
     },
     "Entschuldigt" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excused"
+          }
+        }
+      }
     },
     "Erinnerung" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reminder"
+          }
+        }
+      }
     },
     "Erstelle ein Konto, um deinem Team beizutreten." : {
       "localizations" : {
@@ -326,13 +619,34 @@
       }
     },
     "Event erstellen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create event"
+          }
+        }
+      }
     },
     "fehlt" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "missing"
+          }
+        }
+      }
     },
     "Heute" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today"
+          }
+        }
+      }
     },
     "Ich bin Trainer dieses Teams" : {
       "localizations" : {
@@ -345,19 +659,54 @@
       }
     },
     "Im Export" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In export"
+          }
+        }
+      }
     },
     "J+S-Personennummer" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "J+S person number"
+          }
+        }
+      }
     },
     "Kein" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None"
+          }
+        }
+      }
     },
     "Keine" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None"
+          }
+        }
+      }
     },
     "Keine Antwort" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No response"
+          }
+        }
+      }
     },
     "Keine Verbindung. Bitte versuche es später nochmals." : {
       "localizations" : {
@@ -402,7 +751,14 @@
       }
     },
     "Leiter/in" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leader"
+          }
+        }
+      }
     },
     "Mitglieder" : {
       "extractionState" : "stale",
@@ -416,7 +772,14 @@
       }
     },
     "Morgen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tomorrow"
+          }
+        }
+      }
     },
     "Nachname" : {
       "localizations" : {
@@ -429,7 +792,14 @@
       }
     },
     "Nächste Termine" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upcoming events"
+          }
+        }
+      }
     },
     "Name" : {
       "localizations" : {
@@ -442,7 +812,14 @@
       }
     },
     "NDS-Export" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NDS export"
+          }
+        }
+      }
     },
     "Neuer Club" : {
       "localizations" : {
@@ -455,7 +832,14 @@
       }
     },
     "Neuer Termin" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New event"
+          }
+        }
+      }
     },
     "Neues Team" : {
       "localizations" : {
@@ -478,13 +862,34 @@
       }
     },
     "Notizen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notes"
+          }
+        }
+      }
     },
     "Ohne Personennummer" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without person number"
+          }
+        }
+      }
     },
     "OK" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
     },
     "Optional" : {
       "localizations" : {
@@ -537,16 +942,44 @@
       }
     },
     "Personen im Export" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "People in export"
+          }
+        }
+      }
     },
     "Personennummer" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Person number"
+          }
+        }
+      }
     },
     "Personennummer konnte nicht gespeichert werden." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Person number could not be saved."
+          }
+        }
+      }
     },
     "Personennummern konnten nicht geladen werden." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Person numbers could not be loaded."
+          }
+        }
+      }
     },
     "Profil" : {
       "localizations" : {
@@ -559,10 +992,24 @@
       }
     },
     "Sichern" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
+          }
+        }
+      }
     },
     "Spiel" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game"
+          }
+        }
+      }
     },
     "Spieler" : {
       "localizations" : {
@@ -585,16 +1032,44 @@
       }
     },
     "Standort" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location"
+          }
+        }
+      }
     },
     "Start" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start"
+          }
+        }
+      }
     },
     "Team" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Team"
+          }
+        }
+      }
     },
     "Team beitreten" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Join team"
+          }
+        }
+      }
     },
     "Team erstellen" : {
       "localizations" : {
@@ -617,10 +1092,24 @@
       }
     },
     "Teammitglied hinzufügen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add team member"
+          }
+        }
+      }
     },
     "Teams" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teams"
+          }
+        }
+      }
     },
     "Teams konnten nicht geladen werden." : {
       "localizations" : {
@@ -633,22 +1122,64 @@
       }
     },
     "Teilen" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share"
+          }
+        }
+      }
     },
     "Teilnehmer/in" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Participant"
+          }
+        }
+      }
     },
     "Termin" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Event"
+          }
+        }
+      }
     },
     "Termin nicht gefunden" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Event not found"
+          }
+        }
+      }
     },
     "Termine" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Events"
+          }
+        }
+      }
     },
     "Termine konnten nicht geladen werden." : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Events could not be loaded."
+          }
+        }
+      }
     },
     "Termine und Anwesenheit für dein Team." : {
       "localizations" : {
@@ -661,7 +1192,14 @@
       }
     },
     "Titel" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Title"
+          }
+        }
+      }
     },
     "Trainer" : {
       "localizations" : {
@@ -674,22 +1212,64 @@
       }
     },
     "Training" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Training"
+          }
+        }
+      }
     },
     "Treffpunkt" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meeting time"
+          }
+        }
+      }
     },
     "Treffpunkt %@" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meet at %@"
+          }
+        }
+      }
     },
     "Turnier" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tournament"
+          }
+        }
+      }
     },
     "Unentschuldigt" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unexcused"
+          }
+        }
+      }
     },
     "Unsicher" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unsure"
+          }
+        }
+      }
     },
     "Vorname" : {
       "localizations" : {
@@ -702,10 +1282,24 @@
       }
     },
     "Willkommen im Team" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welcome to the team"
+          }
+        }
+      }
     },
     "z. B. K7QM4XRT" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "e.g. K7QM4XRT"
+          }
+        }
+      }
     },
     "z. B. U20 Männer" : {
       "localizations" : {
@@ -718,13 +1312,34 @@
       }
     },
     "Zeit" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time"
+          }
+        }
+      }
     },
     "Zugesagt" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attending"
+          }
+        }
+      }
     },
     "Zusage" : {
-
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accept"
+          }
+        }
+      }
     }
   },
   "version" : "1.3"
