@@ -21,7 +21,7 @@ struct TeamsSection: View {
                         NavigationLink(value: TeamRoute(teamId: teamId)) {
                             IconRow(
                                 title: team.name,
-                                subtitle: "Admin",
+                                subtitle: subtitle(for: team),
                                 systemImage: "building.2",
                                 color: .blue
                             )
@@ -39,6 +39,11 @@ struct TeamsSection: View {
                 }
             }
         }
+    }
+
+    private func subtitle(for team: Team) -> String {
+        guard let role = clubService.role(in: team) else { return "" }
+        return String(localized: role.title)
     }
 
     private var sortedTeams: [Team] {

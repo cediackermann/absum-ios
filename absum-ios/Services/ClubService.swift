@@ -312,6 +312,17 @@ final class ClubService {
         }
     }
     
+    func role(in team: Team) -> Role? {
+        if let membership = memberships.first(where: { $0.scope == .team && $0.teamId == team.id }) {
+            return membership.roleId
+        }
+        return memberships.contains { isAdmin(of: team.clubId, $0) } ? .admin : nil
+    }
+    
+    func role(in club: Club) -> Role? {
+        memberships.first { $0.scope == .club && $0.clubId == club.id }?.roleId
+    }
+    
     //MARK: - Private
     
     private func isAdmin(of clubId: String, _ membership: Membership) -> Bool {

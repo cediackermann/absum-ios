@@ -19,7 +19,7 @@ struct ClubsSection: View {
                 ForEach(sortedClubs) { club in
                     IconRow(
                         title: club.name,
-                        subtitle: "Admin",
+                        subtitle: subtitle(for: club),
                         systemImage: "building.2",
                         color: .blue
                     )
@@ -35,6 +35,11 @@ struct ClubsSection: View {
                 }
             }
         }
+    }
+
+    private func subtitle(for club: Club) -> String {
+        guard let role = clubService.role(in: club) else { return String(localized: "Mitglied") }
+        return String(localized: role.title)
     }
 
     private var sortedClubs: [Club] {

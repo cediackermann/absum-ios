@@ -147,6 +147,16 @@
         }
       }
     },
+    "Mitglied" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Member"
+          }
+        }
+      }
+    },
     "Änderbar bis %@" : {
       "localizations" : {
         "en" : {
