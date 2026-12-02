@@ -10,8 +10,6 @@ import SwiftUI
 struct ProfileView: View {
     @Environment(AuthService.self) private var auth
     @Environment(ClubService.self) private var clubService
-    
-    @State private var showDeleteConfirmation = false
 
     var body: some View {
         Form {
@@ -36,11 +34,6 @@ struct ProfileView: View {
                     }
                 }
                 .frame(maxWidth: .infinity)
-
-                Button("Konto löschen", role: .destructive) {
-                    showDeleteConfirmation = true
-                }
-                .frame(maxWidth: .infinity)
             }
         }
         .navigationTitle("Profil")
@@ -49,15 +42,6 @@ struct ProfileView: View {
         }
         .navigationDestination(for: EventRoute.self) {
             EventDetailView(eventId: $0.eventId)
-        }
-        .confirmationDialog("Konto endgültig löschen?",
-                            isPresented: $showDeleteConfirmation,
-                            titleVisibility: .visible) {
-            Button("Konto löschen", role: .destructive) {
-            }
-            Button("Abbrechen", role: .cancel) { }
-        } message: {
-            Text("Dein Konto und deine Daten werden gelöscht. Das kann nicht rückgängig gemacht werden.")
         }
     }
 }
