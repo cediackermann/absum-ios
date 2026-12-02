@@ -72,6 +72,9 @@
         }
       }
     },
+    "Aktivität" : {
+
+    },
     "Alle Termine" : {
 
     },
@@ -200,6 +203,9 @@
     "Das Ablaufdatum ist ungültig." : {
 
     },
+    "Datum" : {
+
+    },
     "Dazu hast du keine Berechtigung." : {
       "localizations" : {
         "en" : {
@@ -211,6 +217,7 @@
       }
     },
     "Dein Konto und deine Daten werden gelöscht. Das kann nicht rückgängig gemacht werden." : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -242,7 +249,13 @@
         }
       }
     },
+    "Die Personennummer darf nur Ziffern enthalten." : {
+
+    },
     "Diese Einladung ist abgelaufen oder wurde zurückgezogen." : {
+
+    },
+    "Diese Personen fehlen im Export. Tippe auf eine Person, um ihre J+S-Personennummer einzutragen." : {
 
     },
     "Diesen Code gibt es nicht. Prüfe die Eingabe." : {
@@ -315,6 +328,9 @@
     "Event erstellen" : {
 
     },
+    "fehlt" : {
+
+    },
     "Heute" : {
 
     },
@@ -327,6 +343,12 @@
           }
         }
       }
+    },
+    "Im Export" : {
+
+    },
+    "J+S-Personennummer" : {
+
     },
     "Kein" : {
 
@@ -348,6 +370,7 @@
       }
     },
     "Konto endgültig löschen?" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -368,6 +391,7 @@
       }
     },
     "Konto löschen" : {
+      "extractionState" : "stale",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -376,6 +400,9 @@
           }
         }
       }
+    },
+    "Leiter/in" : {
+
     },
     "Mitglieder" : {
       "extractionState" : "stale",
@@ -414,6 +441,9 @@
         }
       }
     },
+    "NDS-Export" : {
+
+    },
     "Neuer Club" : {
       "localizations" : {
         "en" : {
@@ -448,6 +478,9 @@
       }
     },
     "Notizen" : {
+
+    },
+    "Ohne Personennummer" : {
 
     },
     "OK" : {
@@ -503,6 +536,18 @@
         }
       }
     },
+    "Personen im Export" : {
+
+    },
+    "Personennummer" : {
+
+    },
+    "Personennummer konnte nicht gespeichert werden." : {
+
+    },
+    "Personennummern konnten nicht geladen werden." : {
+
+    },
     "Profil" : {
       "localizations" : {
         "en" : {
@@ -512,6 +557,9 @@
           }
         }
       }
+    },
+    "Sichern" : {
+
     },
     "Spiel" : {
 
@@ -583,6 +631,12 @@
           }
         }
       }
+    },
+    "Teilen" : {
+
+    },
+    "Teilnehmer/in" : {
+
     },
     "Termin" : {
 
