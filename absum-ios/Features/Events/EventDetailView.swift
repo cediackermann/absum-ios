@@ -24,12 +24,14 @@ struct EventDetailView: View {
 
 private struct EventDetailContent: View {
     @Environment(AuthService.self) private var auth
+    @Environment(ClubService.self) private var clubService
 
     @State private var responseService = EventResponsesService()
     @State private var roster = RosterService()
 
     @State private var isSaving = false
     @State private var errorMessage: String?
+    @State private var showExport = false
 
     let event: Event
 
@@ -149,6 +151,27 @@ private struct EventDetailContent: View {
             roster.stop()
         }
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if canExport {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("NDS-Export", systemImage: "square.and.arrow.up") {
+                        showExport = true
+                    }
+                }
+            }
+        }
+        .sheet(isPresented: $showExport) {
+            NDSExportView(event: event, members: activeMembers, responses: responseService.responses)
+        }
+    }
+
+    // MARK: - Export
+
+    private var canExport: Bool {
+        guard let team = clubService.teams[event.teamId],
+              NDSExport.activityType(for: event.type) != nil
+        else { return false }
+        return clubService.canManageCreateEvents(for: team)
     }
 
     // MARK: - Your answer
