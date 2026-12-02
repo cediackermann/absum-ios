@@ -14,19 +14,22 @@ struct MainView: View {
     @Environment(EventService.self) private var eventService
     @Environment(\.scenePhase) private var scenePhase
 
+    @Bindable private var router = AppRouter.shared
+
 
     var body: some View {
-        TabView {
-            Tab("Termine", systemImage: "calendar") { NavigationStack {
-                    EventsView()
-                }
-            }
-            Tab("Profil", systemImage: "person") {
-                NavigationStack {
-                    ProfileView()
-                }
-            }
-        }
+        TabView(selection: $router.selectedTab) {
+              Tab("Termine", systemImage: "calendar", value: .events) {
+                  NavigationStack(path: $router.eventsPath) {
+                      EventsView()
+                  }
+              }
+              Tab("Profil", systemImage: "person", value: .profile) {
+                  NavigationStack {
+                      ProfileView()
+                  }
+              }
+          }
         .task(id: Set(clubService.teams.keys)) {
             eventService.sync(teamIds: Set(clubService.teams.keys))
         }
